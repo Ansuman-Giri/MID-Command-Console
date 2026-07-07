@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update>
+  <sys_ui_form_sections form_id="197afc39b5b74fc1994a46ac3f3fa12c" sys_domain="global" table="x_662013_mid_com_0_cmd_execution">
+    <sys_ui_form_section action="INSERT_OR_UPDATE">
+      <position>0</position>
+      <sys_id>6bbb9f402d124d18ba36da035ae927b4</sys_id>
+      <sys_ui_form display_value="x_662013_mid_com_0_cmd_execution" name="x_662013_mid_com_0_cmd_execution" sys_domain="global" view="Default view">197afc39b5b74fc1994a46ac3f3fa12c</sys_ui_form>
+      <sys_ui_section caption="Command Execution" display_value="Command Execution" name="x_662013_mid_com_0_cmd_execution" sys_domain="global" view="Default view">61650e0311c54915b7d09f7d7bc9bd60</sys_ui_section>
+    </sys_ui_form_section>
+    <sys_ui_form action="INSERT_OR_UPDATE">
+      <name>x_662013_mid_com_0_cmd_execution</name>
+      <roles/>
+      <sys_id>197afc39b5b74fc1994a46ac3f3fa12c</sys_id>
+      <sys_scope display_value="x_662013_mid_com_0">2e22d23f2f3907101d5812807fa4e370</sys_scope>
+      <sys_user/>
+      <view>Default view</view>
+      <view_name/>
+    </sys_ui_form>
+  </sys_ui_form_sections>
+</record_update>
