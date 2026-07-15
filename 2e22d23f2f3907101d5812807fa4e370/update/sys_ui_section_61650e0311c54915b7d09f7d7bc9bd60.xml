@@ -1,134 +1,211 @@
 <?xml version="1.0" encoding="UTF-8"?><record_update>
-  <sys_ui_section caption="Command Execution" section_id="61650e0311c54915b7d09f7d7bc9bd60" sys_domain="global" table="x_662013_mid_com_0_cmd_execution" view="Default view">
-    <sys_ui_element action="INSERT_OR_UPDATE">
-      <element>.begin_split</element>
-      <position>0</position>
-      <sys_id>63d72a6652e3467180508535c8814a72</sys_id>
-      <sys_ui_formatter/>
-      <sys_ui_section caption="Command Execution" display_value="Command Execution" name="x_662013_mid_com_0_cmd_execution" sys_domain="global" view="Default view">61650e0311c54915b7d09f7d7bc9bd60</sys_ui_section>
-      <sys_user/>
-      <type>.begin_split</type>
-    </sys_ui_element>
-    <sys_ui_element action="INSERT_OR_UPDATE">
-      <element>command</element>
-      <position>1</position>
-      <sys_id>f3e16bd4c97243009050758e7d0e9d3e</sys_id>
-      <sys_ui_formatter/>
-      <sys_ui_section caption="Command Execution" display_value="Command Execution" name="x_662013_mid_com_0_cmd_execution" sys_domain="global" view="Default view">61650e0311c54915b7d09f7d7bc9bd60</sys_ui_section>
-      <sys_user/>
-      <type/>
-    </sys_ui_element>
-    <sys_ui_element action="INSERT_OR_UPDATE">
-      <element>.split</element>
-      <position>2</position>
-      <sys_id>563526afd4644dde8c7dae695f73bb16</sys_id>
-      <sys_ui_formatter/>
-      <sys_ui_section caption="Command Execution" display_value="Command Execution" name="x_662013_mid_com_0_cmd_execution" sys_domain="global" view="Default view">61650e0311c54915b7d09f7d7bc9bd60</sys_ui_section>
-      <sys_user/>
-      <type>.split</type>
-    </sys_ui_element>
-    <sys_ui_element action="INSERT_OR_UPDATE">
-      <element>mid_server</element>
-      <position>3</position>
-      <sys_id>ce56d72dde254edbbf1f8684e0eada07</sys_id>
-      <sys_ui_formatter/>
-      <sys_ui_section caption="Command Execution" display_value="Command Execution" name="x_662013_mid_com_0_cmd_execution" sys_domain="global" view="Default view">61650e0311c54915b7d09f7d7bc9bd60</sys_ui_section>
-      <sys_user/>
-      <type/>
-    </sys_ui_element>
-    <sys_ui_element action="INSERT_OR_UPDATE">
-      <element>.end_split</element>
-      <position>4</position>
-      <sys_id>affb60a0edb14a0cbc674c3a94566157</sys_id>
-      <sys_ui_formatter/>
-      <sys_ui_section caption="Command Execution" display_value="Command Execution" name="x_662013_mid_com_0_cmd_execution" sys_domain="global" view="Default view">61650e0311c54915b7d09f7d7bc9bd60</sys_ui_section>
-      <sys_user/>
-      <type>.end_split</type>
-    </sys_ui_element>
-    <sys_ui_element action="INSERT_OR_UPDATE">
-      <element>.begin_split</element>
-      <position>5</position>
-      <sys_id>155749525b044dd98c4167af9f8aa993</sys_id>
-      <sys_ui_formatter/>
-      <sys_ui_section caption="Command Execution" display_value="Command Execution" name="x_662013_mid_com_0_cmd_execution" sys_domain="global" view="Default view">61650e0311c54915b7d09f7d7bc9bd60</sys_ui_section>
-      <sys_user/>
-      <type>.begin_split</type>
-    </sys_ui_element>
-    <sys_ui_element action="INSERT_OR_UPDATE">
-      <element>state</element>
-      <position>6</position>
-      <sys_id>73486266d9cd40139cbbc443c3f845df</sys_id>
-      <sys_ui_formatter/>
-      <sys_ui_section caption="Command Execution" display_value="Command Execution" name="x_662013_mid_com_0_cmd_execution" sys_domain="global" view="Default view">61650e0311c54915b7d09f7d7bc9bd60</sys_ui_section>
-      <sys_user/>
-      <type/>
-    </sys_ui_element>
-    <sys_ui_element action="INSERT_OR_UPDATE">
-      <element>.split</element>
-      <position>7</position>
-      <sys_id>c736325584d3414b8a727fbcd8af21b2</sys_id>
-      <sys_ui_formatter/>
-      <sys_ui_section caption="Command Execution" display_value="Command Execution" name="x_662013_mid_com_0_cmd_execution" sys_domain="global" view="Default view">61650e0311c54915b7d09f7d7bc9bd60</sys_ui_section>
-      <sys_user/>
-      <type>.split</type>
-    </sys_ui_element>
-    <sys_ui_element action="INSERT_OR_UPDATE">
-      <element>ecc_output</element>
-      <position>8</position>
-      <sys_id>54ca4cc587c9498cb864689842f57a0d</sys_id>
-      <sys_ui_formatter/>
-      <sys_ui_section caption="Command Execution" display_value="Command Execution" name="x_662013_mid_com_0_cmd_execution" sys_domain="global" view="Default view">61650e0311c54915b7d09f7d7bc9bd60</sys_ui_section>
-      <sys_user/>
-      <type/>
-    </sys_ui_element>
-    <sys_ui_element action="INSERT_OR_UPDATE">
-      <element>.end_split</element>
-      <position>9</position>
-      <sys_id>5814915a36c24c2e94c6c5d693009f48</sys_id>
-      <sys_ui_formatter/>
-      <sys_ui_section caption="Command Execution" display_value="Command Execution" name="x_662013_mid_com_0_cmd_execution" sys_domain="global" view="Default view">61650e0311c54915b7d09f7d7bc9bd60</sys_ui_section>
-      <sys_user/>
-      <type>.end_split</type>
-    </sys_ui_element>
-    <sys_ui_element action="INSERT_OR_UPDATE">
-      <element>output</element>
-      <position>10</position>
-      <sys_id>9a99ee7a83364ab5beceaaccda8e30ac</sys_id>
-      <sys_ui_formatter/>
-      <sys_ui_section caption="Command Execution" display_value="Command Execution" name="x_662013_mid_com_0_cmd_execution" sys_domain="global" view="Default view">61650e0311c54915b7d09f7d7bc9bd60</sys_ui_section>
-      <sys_user/>
-      <type/>
-    </sys_ui_element>
-    <sys_ui_element action="INSERT_OR_UPDATE">
-      <element>error_output</element>
-      <position>11</position>
-      <sys_id>4043718a479542b389f5fb364fbe245a</sys_id>
-      <sys_ui_formatter/>
-      <sys_ui_section caption="Command Execution" display_value="Command Execution" name="x_662013_mid_com_0_cmd_execution" sys_domain="global" view="Default view">61650e0311c54915b7d09f7d7bc9bd60</sys_ui_section>
-      <sys_user/>
-      <type/>
-    </sys_ui_element>
-    <sys_ui_element action="INSERT_OR_UPDATE">
-      <element>raw_payload</element>
-      <position>12</position>
-      <sys_id>8a0c48c5fb724de880b1cfe3429aa74e</sys_id>
-      <sys_ui_formatter/>
-      <sys_ui_section caption="Command Execution" display_value="Command Execution" name="x_662013_mid_com_0_cmd_execution" sys_domain="global" view="Default view">61650e0311c54915b7d09f7d7bc9bd60</sys_ui_section>
-      <sys_user/>
-      <type/>
-    </sys_ui_element>
-    <sys_ui_section action="INSERT_OR_UPDATE">
-      <caption>Command Execution</caption>
-      <header>false</header>
-      <name>x_662013_mid_com_0_cmd_execution</name>
-      <roles/>
-      <sys_domain>global</sys_domain>
-      <sys_id>61650e0311c54915b7d09f7d7bc9bd60</sys_id>
-      <sys_scope display_value="x_662013_mid_com_0">2e22d23f2f3907101d5812807fa4e370</sys_scope>
-      <sys_user/>
-      <title>false</title>
-      <view_name/>
-      <view>Default view</view>
+    <sys_ui_section caption="Command Execution" section_id="61650e0311c54915b7d09f7d7bc9bd60" sys_domain="global" table="x_662013_mid_com_0_cmd_execution" version="3" view="">
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>.begin_split</element>
+            <position>0</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-07-07 15:22:09</sys_created_on>
+            <sys_id>63d72a6652e3467180508535c8814a72</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Command Execution" display_value="Command Execution" name="x_662013_mid_com_0_cmd_execution" sys_domain="global" view="Default view">61650e0311c54915b7d09f7d7bc9bd60</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-07-07 15:22:09</sys_updated_on>
+            <sys_user/>
+            <type>.begin_split</type>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>command</element>
+            <position>1</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-07-07 15:22:09</sys_created_on>
+            <sys_id>f3e16bd4c97243009050758e7d0e9d3e</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Command Execution" display_value="Command Execution" name="x_662013_mid_com_0_cmd_execution" sys_domain="global" view="Default view">61650e0311c54915b7d09f7d7bc9bd60</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-07-07 15:22:09</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>.split</element>
+            <position>2</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-07-07 15:22:09</sys_created_on>
+            <sys_id>563526afd4644dde8c7dae695f73bb16</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Command Execution" display_value="Command Execution" name="x_662013_mid_com_0_cmd_execution" sys_domain="global" view="Default view">61650e0311c54915b7d09f7d7bc9bd60</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-07-07 15:22:09</sys_updated_on>
+            <sys_user/>
+            <type>.split</type>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>mid_server</element>
+            <position>3</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-07-07 15:22:09</sys_created_on>
+            <sys_id>ce56d72dde254edbbf1f8684e0eada07</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Command Execution" display_value="Command Execution" name="x_662013_mid_com_0_cmd_execution" sys_domain="global" view="Default view">61650e0311c54915b7d09f7d7bc9bd60</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-07-07 15:22:09</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>.end_split</element>
+            <position>4</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-07-07 15:22:09</sys_created_on>
+            <sys_id>affb60a0edb14a0cbc674c3a94566157</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Command Execution" display_value="Command Execution" name="x_662013_mid_com_0_cmd_execution" sys_domain="global" view="Default view">61650e0311c54915b7d09f7d7bc9bd60</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-07-07 15:22:09</sys_updated_on>
+            <sys_user/>
+            <type>.end_split</type>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>.begin_split</element>
+            <position>5</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-07-07 15:22:09</sys_created_on>
+            <sys_id>155749525b044dd98c4167af9f8aa993</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Command Execution" display_value="Command Execution" name="x_662013_mid_com_0_cmd_execution" sys_domain="global" view="Default view">61650e0311c54915b7d09f7d7bc9bd60</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-07-07 15:22:09</sys_updated_on>
+            <sys_user/>
+            <type>.begin_split</type>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>state</element>
+            <position>6</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-07-07 15:22:09</sys_created_on>
+            <sys_id>73486266d9cd40139cbbc443c3f845df</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Command Execution" display_value="Command Execution" name="x_662013_mid_com_0_cmd_execution" sys_domain="global" view="Default view">61650e0311c54915b7d09f7d7bc9bd60</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-07-07 15:22:09</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>.split</element>
+            <position>7</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-07-07 15:22:09</sys_created_on>
+            <sys_id>c736325584d3414b8a727fbcd8af21b2</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Command Execution" display_value="Command Execution" name="x_662013_mid_com_0_cmd_execution" sys_domain="global" view="Default view">61650e0311c54915b7d09f7d7bc9bd60</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-07-07 15:22:09</sys_updated_on>
+            <sys_user/>
+            <type>.split</type>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>ecc_output</element>
+            <position>8</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-07-07 15:22:09</sys_created_on>
+            <sys_id>54ca4cc587c9498cb864689842f57a0d</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Command Execution" display_value="Command Execution" name="x_662013_mid_com_0_cmd_execution" sys_domain="global" view="Default view">61650e0311c54915b7d09f7d7bc9bd60</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-07-07 15:22:09</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>.end_split</element>
+            <position>9</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-07-07 15:22:09</sys_created_on>
+            <sys_id>5814915a36c24c2e94c6c5d693009f48</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Command Execution" display_value="Command Execution" name="x_662013_mid_com_0_cmd_execution" sys_domain="global" view="Default view">61650e0311c54915b7d09f7d7bc9bd60</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-07-07 15:22:09</sys_updated_on>
+            <sys_user/>
+            <type>.end_split</type>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>output</element>
+            <position>10</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-07-07 15:22:09</sys_created_on>
+            <sys_id>9a99ee7a83364ab5beceaaccda8e30ac</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Command Execution" display_value="Command Execution" name="x_662013_mid_com_0_cmd_execution" sys_domain="global" view="Default view">61650e0311c54915b7d09f7d7bc9bd60</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-07-07 15:22:09</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>error_output</element>
+            <position>11</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-07-07 15:22:09</sys_created_on>
+            <sys_id>4043718a479542b389f5fb364fbe245a</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Command Execution" display_value="Command Execution" name="x_662013_mid_com_0_cmd_execution" sys_domain="global" view="Default view">61650e0311c54915b7d09f7d7bc9bd60</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-07-07 15:22:09</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>raw_payload</element>
+            <position>12</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-07-07 15:22:09</sys_created_on>
+            <sys_id>8a0c48c5fb724de880b1cfe3429aa74e</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Command Execution" display_value="Command Execution" name="x_662013_mid_com_0_cmd_execution" sys_domain="global" view="Default view">61650e0311c54915b7d09f7d7bc9bd60</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-07-07 15:22:09</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_section action="INSERT_OR_UPDATE">
+            <caption>Command Execution</caption>
+            <header>false</header>
+            <name>x_662013_mid_com_0_cmd_execution</name>
+            <roles/>
+            <sys_class_name>sys_ui_section</sys_class_name>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-07-07 15:22:09</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_id>61650e0311c54915b7d09f7d7bc9bd60</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_name>x_662013_mid_com_0_cmd_execution</sys_name>
+            <sys_overrides/>
+            <sys_package display_value="MID Command Console" source="x_662013_mid_com_0">2e22d23f2f3907101d5812807fa4e370</sys_package>
+            <sys_policy/>
+            <sys_scope display_value="MID Command Console">2e22d23f2f3907101d5812807fa4e370</sys_scope>
+            <sys_update_name>sys_ui_section_61650e0311c54915b7d09f7d7bc9bd60</sys_update_name>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-07-07 15:22:09</sys_updated_on>
+            <sys_user/>
+            <title>false</title>
+            <view display_value="Default view" name="NULL">Default view</view>
+            <view_name/>
+        </sys_ui_section>
     </sys_ui_section>
-  </sys_ui_section>
 </record_update>
