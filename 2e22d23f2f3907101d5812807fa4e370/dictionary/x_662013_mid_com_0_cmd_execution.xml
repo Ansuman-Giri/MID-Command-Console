@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?><database>
+    <element attributes="enforce_dot_walk_cross_scope_access=true" db_object_id="ca81e6e58df54baa94b8fdda2c2efc79" label="Command Execution" name="x_662013_mid_com_0_cmd_execution" type="collection">
+        <element label="Output" max_length="4000" name="output" read_only="true" read_only_option="instance_configured" type="string"/>
+        <element choice="3" default="requested" label="State" max_length="40" name="state" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="Running" sequence="2" value="running"/>
+                <element inactive_on_update="false" label="Requested" sequence="0" value="requested"/>
+                <element inactive_on_update="false" label="Complete" sequence="3" value="complete"/>
+                <element inactive_on_update="false" label="Error" sequence="4" value="error"/>
+                <element inactive_on_update="false" label="Timeout" sequence="5" value="timeout"/>
+                <element inactive_on_update="false" label="Queued" sequence="1" value="queued"/>
+            </choice>
+        </element>
+        <element label="MID Server" mandatory="true" max_length="32" name="mid_server" reference="ecc_agent" type="reference"/>
+        <element label="ECC Output" max_length="40" name="ecc_output" read_only="true" read_only_option="instance_configured" type="string"/>
+        <element label="Command" mandatory="true" max_length="1000" name="command" type="string"/>
+        <element label="Raw Payload" max_length="4000" name="raw_payload" read_only="true" read_only_option="instance_configured" type="string"/>
+        <element label="Error Output" max_length="4000" name="error_output" read_only="true" read_only_option="instance_configured" type="string"/>
+        <index name="index">
+            <element name="mid_server"/>
+        </index>
+    </element>
+</database>

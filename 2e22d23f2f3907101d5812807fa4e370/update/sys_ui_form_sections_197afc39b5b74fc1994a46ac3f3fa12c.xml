@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update>
+    <sys_ui_form_sections form_id="197afc39b5b74fc1994a46ac3f3fa12c" sys_domain="global" table="x_662013_mid_com_0_cmd_execution" version="3">
+        <sys_ui_form_section action="INSERT_OR_UPDATE">
+            <position>0</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-07-07 15:22:09</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_id>6bbb9f402d124d18ba36da035ae927b4</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_overrides/>
+            <sys_ui_form display_value="x_662013_mid_com_0_cmd_execution" name="x_662013_mid_com_0_cmd_execution" sys_domain="global" view="Default view">197afc39b5b74fc1994a46ac3f3fa12c</sys_ui_form>
+            <sys_ui_section caption="Command Execution" display_value="Command Execution" name="x_662013_mid_com_0_cmd_execution" sys_domain="global" view="Default view">61650e0311c54915b7d09f7d7bc9bd60</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-07-07 15:22:09</sys_updated_on>
+        </sys_ui_form_section>
+        <sys_ui_form action="INSERT_OR_UPDATE">
+            <name>x_662013_mid_com_0_cmd_execution</name>
+            <roles/>
+            <sys_class_name>sys_ui_form</sys_class_name>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-07-07 15:22:09</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_id>197afc39b5b74fc1994a46ac3f3fa12c</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_name>x_662013_mid_com_0_cmd_execution</sys_name>
+            <sys_overrides/>
+            <sys_package display_value="MID Command Console" source="x_662013_mid_com_0">2e22d23f2f3907101d5812807fa4e370</sys_package>
+            <sys_policy/>
+            <sys_scope display_value="MID Command Console">2e22d23f2f3907101d5812807fa4e370</sys_scope>
+            <sys_update_name>sys_ui_form_sections_197afc39b5b74fc1994a46ac3f3fa12c</sys_update_name>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-07-07 15:22:09</sys_updated_on>
+            <sys_user/>
+            <view display_value="Default view" name="NULL">Default view</view>
+            <view_name/>
+        </sys_ui_form>
+    </sys_ui_form_sections>
+</record_update>
