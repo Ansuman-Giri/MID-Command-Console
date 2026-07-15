@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_column">
+    <sp_column action="INSERT_OR_UPDATE">
+        <aria_label/>
+        <class_name/>
+        <order>1</order>
+        <semantic_tag/>
+        <size>12</size>
+        <size_lg/>
+        <size_sm>12</size_sm>
+        <size_xs/>
+        <sp_row display_value="1">d4030bb4b1574a2c8f027d8fb335f5f6</sp_row>
+        <sys_class_name>sp_column</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-07-15 06:28:11</sys_created_on>
+        <sys_id>108ba7c2235e4d95bf334ef2cb2e899f</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>1</sys_name>
+        <sys_package display_value="MID Command Console" source="x_662013_mid_com_0">2e22d23f2f3907101d5812807fa4e370</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="MID Command Console">2e22d23f2f3907101d5812807fa4e370</sys_scope>
+        <sys_update_name>sp_column_108ba7c2235e4d95bf334ef2cb2e899f</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-07-15 06:28:11</sys_updated_on>
+    </sp_column>
+</record_update>

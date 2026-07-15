@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update sys_domain="global" table="sys_script_client">
+    <sys_script_client action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <applies_extended>false</applies_extended>
+        <condition/>
+        <description>Polls for state changes when command is queued or running. Reloads form when state becomes terminal.</description>
+        <field/>
+        <global>true</global>
+        <isolate_script>false</isolate_script>
+        <messages/>
+        <name>Auto Refresh Command Execution</name>
+        <order/>
+        <script><![CDATA[function onLoad() {
+    var state = g_form.getValue('state');
+
+    // Only poll if state is non-terminal (queued or running)
+    if (state !== 'queued' && state !== 'running') {
+        return;
+    }
+
+    var sysId = g_form.getUniqueValue();
+    var tableName = 'x_662013_mid_com_0_cmd_execution';
+    var pollInterval = 3000; // 3 seconds
+    var pollingTimer;
+
+    function checkState() {
+        var xhr = new XMLHttpRequest();
+        xhr.open('GET', '/api/now/table/' + tableName + '/' + sysId + '?sysparm_fields=state', true);
+        xhr.setRequestHeader('Accept', 'application/json');
+        xhr.setRequestHeader('X-UserToken', window.g_ck);
+
+        xhr.onreadystatechange = function() {
+            if (xhr.readyState === 4) {
+                if (xhr.status === 200) {
+                    try {
+                        var response = JSON.parse(xhr.responseText);
+                        var currentState = response.result.state;
+
+                        // Terminal states: complete, error, timeout
+                        if (currentState === 'complete' || currentState === 'error' || currentState === 'timeout') {
+                            clearInterval(pollingTimer);
+                            // Reload the form to show final results
+                            window.location.reload();
+                        }
+                    } catch (e) {
+                        // JSON parse error - stop polling
+                        clearInterval(pollingTimer);
+                    }
+                } else {
+                    // Request failed - stop polling to avoid hammering server
+                    clearInterval(pollingTimer);
+                }
+            }
+        };
+
+        xhr.send();
+    }
+
+    // Start polling
+    pollingTimer = setInterval(checkState, pollInterval);
+}
+]]></script>
+        <sys_class_name>sys_script_client</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-07-15 06:28:42</sys_created_on>
+        <sys_domain>global</sys_domain>
+        <sys_domain_path>/</sys_domain_path>
+        <sys_id>aa675e3e2838401ca5fb927b9ccfa435</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>Auto Refresh Command Execution</sys_name>
+        <sys_overrides/>
+        <sys_package display_value="MID Command Console" source="x_662013_mid_com_0">2e22d23f2f3907101d5812807fa4e370</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="MID Command Console">2e22d23f2f3907101d5812807fa4e370</sys_scope>
+        <sys_update_name>sys_script_client_aa675e3e2838401ca5fb927b9ccfa435</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-07-15 06:28:42</sys_updated_on>
+        <table>x_662013_mid_com_0_cmd_execution</table>
+        <type>onLoad</type>
+        <ui_type>10</ui_type>
+        <view/>
+    </sys_script_client>
+</record_update>

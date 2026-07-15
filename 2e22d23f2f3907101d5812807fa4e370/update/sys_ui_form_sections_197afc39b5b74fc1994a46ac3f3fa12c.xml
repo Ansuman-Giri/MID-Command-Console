@@ -3,16 +3,58 @@
         <sys_ui_form_section action="INSERT_OR_UPDATE">
             <position>0</position>
             <sys_created_by>admin</sys_created_by>
-            <sys_created_on>2026-07-07 15:22:09</sys_created_on>
+            <sys_created_on>2026-07-15 06:56:27</sys_created_on>
             <sys_domain>global</sys_domain>
             <sys_domain_path>/</sys_domain_path>
-            <sys_id>6bbb9f402d124d18ba36da035ae927b4</sys_id>
+            <sys_id>8eca940f48e847bfb3bbcf6d432a55cb</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_overrides/>
+            <sys_ui_form display_value="x_662013_mid_com_0_cmd_execution" name="x_662013_mid_com_0_cmd_execution" sys_domain="global" view="Default view">197afc39b5b74fc1994a46ac3f3fa12c</sys_ui_form>
+            <sys_ui_section caption="Command Details" display_value="Command Details" name="x_662013_mid_com_0_cmd_execution" sys_domain="global" view="Default view">5f303c47cd734007af732f6f79a90a53</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-07-15 06:56:27</sys_updated_on>
+        </sys_ui_form_section>
+        <sys_ui_form_section action="INSERT_OR_UPDATE">
+            <position>1</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-07-15 06:56:27</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_id>9020f74f019a4f52b2e4fd010a4442cb</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_overrides/>
+            <sys_ui_form display_value="x_662013_mid_com_0_cmd_execution" name="x_662013_mid_com_0_cmd_execution" sys_domain="global" view="Default view">197afc39b5b74fc1994a46ac3f3fa12c</sys_ui_form>
+            <sys_ui_section caption="Results" display_value="Results" name="x_662013_mid_com_0_cmd_execution" sys_domain="global" view="Default view">2334dc6320e54816b7602a8d1e88dc05</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-07-15 06:56:27</sys_updated_on>
+        </sys_ui_form_section>
+        <sys_ui_form_section action="INSERT_OR_UPDATE">
+            <position>2</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-07-15 06:56:27</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_id>7109207f9d2c4ab8b1941d245c056abf</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_overrides/>
+            <sys_ui_form display_value="x_662013_mid_com_0_cmd_execution" name="x_662013_mid_com_0_cmd_execution" sys_domain="global" view="Default view">197afc39b5b74fc1994a46ac3f3fa12c</sys_ui_form>
+            <sys_ui_section caption="Technical Details" display_value="Technical Details" name="x_662013_mid_com_0_cmd_execution" sys_domain="global" view="Default view">81118ed70fea4a9985cff3921cd4ab16</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-07-15 06:56:27</sys_updated_on>
+        </sys_ui_form_section>
+        <sys_ui_form_section action="INSERT_OR_UPDATE">
+            <position>3</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-07-15 06:56:30</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_id>2a1ce1d22f420b501d5812807fa4e35a</sys_id>
             <sys_mod_count>0</sys_mod_count>
             <sys_overrides/>
             <sys_ui_form display_value="x_662013_mid_com_0_cmd_execution" name="x_662013_mid_com_0_cmd_execution" sys_domain="global" view="Default view">197afc39b5b74fc1994a46ac3f3fa12c</sys_ui_form>
             <sys_ui_section caption="Command Execution" display_value="Command Execution" name="x_662013_mid_com_0_cmd_execution" sys_domain="global" view="Default view">61650e0311c54915b7d09f7d7bc9bd60</sys_ui_section>
             <sys_updated_by>admin</sys_updated_by>
-            <sys_updated_on>2026-07-07 15:22:09</sys_updated_on>
+            <sys_updated_on>2026-07-15 06:56:30</sys_updated_on>
         </sys_ui_form_section>
         <sys_ui_form action="INSERT_OR_UPDATE">
             <name>x_662013_mid_com_0_cmd_execution</name>

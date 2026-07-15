@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_script_include">
+    <sys_script_include action="INSERT_OR_UPDATE">
+        <access>package_private</access>
+        <active>true</active>
+        <api_name>x_662013_mid_com_0.CommandExecutor</api_name>
+        <caller_access/>
+        <client_callable>false</client_callable>
+        <description>Validates commands against an allow-list and queues them to ecc_queue for MID Server execution.</description>
+        <mobile_callable>false</mobile_callable>
+        <name>CommandExecutor</name>
+        <sandbox_callable>false</sandbox_callable>
+        <script><![CDATA[var CommandExecutor = Class.create();
+CommandExecutor.prototype = {
+    initialize: function() {
+        this.ALLOWED_COMMANDS = [
+            'hostname',
+            'uptime',
+            'ipconfig',
+            'df -h',
+            'systemctl status'
+        ];
+    },
+
+    /**
+     * Validates a command against the allow-list and, if permitted,
+     * queues it to the ECC queue for the target MID Server.
+     * @param {GlideRecord} current - The Command Execution record being inserted
+     */
+    execute: function(current) {
+        var command = current.getValue('command');
+
+        // Validate command against the allow-list
+        if (!this._isAllowed(command)) {
+            current.setValue('state', 'error');
+            current.setValue('error_output',
+                'Command not allowed: "' + command + '". Permitted commands: ' +
+                this.ALLOWED_COMMANDS.join(', '));
+            return;
+        }
+
+        // Resolve the MID Server name from the reference
+        var midGr = new GlideRecord('ecc_agent');
+        if (!midGr.get(current.getValue('mid_server'))) {
+            current.setValue('state', 'error');
+            current.setValue('error_output', 'MID Server not found');
+            return;
+        }
+        var midName = midGr.getValue('name');
+
+        // Insert an OUTPUT record into ecc_queue
+        var ecc = new GlideRecord('ecc_queue');
+        ecc.initialize();
+        ecc.setValue('agent', 'mid.server.' + midName);
+        ecc.setValue('topic', 'Command');
+        ecc.setValue('name', command);
+        ecc.setValue('source', current.getUniqueValue());
+        ecc.setValue('queue', 'output');
+        ecc.setValue('state', 'ready');
+        ecc.setValue('payload', '<parameters/>');
+        var eccSysId = ecc.insert();
+
+        if (eccSysId) {
+            current.setValue('ecc_output', eccSysId);
+            current.setValue('state', 'queued');
+        } else {
+            current.setValue('state', 'error');
+            current.setValue('error_output', 'Failed to insert ECC queue record');
+        }
+    },
+
+    /**
+     * Check whether a command is in the allow-list.
+     * Uses startsWith matching so "systemctl status <unit>" also passes.
+     */
+    _isAllowed: function(command) {
+        if (!command) {
+            return false;
+        }
+        var trimmed = command.toString().trim();
+        for (var i = 0; i < this.ALLOWED_COMMANDS.length; i++) {
+            if (trimmed === this.ALLOWED_COMMANDS[i] ||
+                trimmed.indexOf(this.ALLOWED_COMMANDS[i] + ' ') === 0) {
+                return true;
+            }
+        }
+        return false;
+    },
+
+    type: 'CommandExecutor'
+};
+]]></script>
+        <sys_class_name>sys_script_include</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-07-15 06:10:25</sys_created_on>
+        <sys_id>721f3b1c017a485e993c8f7e6c7fa969</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>CommandExecutor</sys_name>
+        <sys_package display_value="MID Command Console" source="x_662013_mid_com_0">2e22d23f2f3907101d5812807fa4e370</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="MID Command Console">2e22d23f2f3907101d5812807fa4e370</sys_scope>
+        <sys_update_name>sys_script_include_721f3b1c017a485e993c8f7e6c7fa969</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-07-15 06:10:25</sys_updated_on>
+    </sys_script_include>
+</record_update>

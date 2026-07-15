@@ -1,0 +1,296 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_widget">
+    <sp_widget action="INSERT_OR_UPDATE">
+        <category>custom</category>
+        <client_script><![CDATA[api.controller = function($scope, $interval) {
+    var c = this;
+
+    c.selectedMid = '';
+    c.selectedCommand = '';
+    c.submitting = false;
+    c.polling = false;
+    c.pollTimer = null;
+
+    c.submit = function() {
+        if (!c.selectedMid || !c.selectedCommand) {
+            c.data.error = 'Please select a MID Server and a command.';
+            return;
+        }
+
+        c.submitting = true;
+        c.data.error = '';
+        c.data.result = null;
+
+        c.server.get({
+            action: 'submit',
+            command: c.selectedCommand,
+            mid_server: c.selectedMid
+        }).then(function(r) {
+            c.submitting = false;
+            if (r.data.success && r.data.result) {
+                c.data.result = r.data.result;
+                c.data.error = '';
+                // Start polling for results
+                c.startPolling(r.data.result.sys_id);
+            } else {
+                c.data.error = r.data.error || 'Submission failed.';
+            }
+        }, function() {
+            c.submitting = false;
+            c.data.error = 'Server communication error.';
+        });
+    };
+
+    c.startPolling = function(sysId) {
+        c.polling = true;
+        c.stopPolling(); // Clear any existing timer
+
+        c.pollTimer = $interval(function() {
+            c.server.get({
+                action: 'poll',
+                sys_id: sysId
+            }).then(function(r) {
+                if (r.data.result) {
+                    c.data.result = r.data.result;
+                    var state = r.data.result.state;
+                    // Stop polling on terminal states
+                    if (state === 'complete' || state === 'error' || state === 'timeout') {
+                        c.stopPolling();
+                    }
+                }
+                if (r.data.error) {
+                    c.data.error = r.data.error;
+                    c.stopPolling();
+                }
+            }, function() {
+                c.stopPolling();
+                c.data.error = 'Polling failed.';
+            });
+        }, 3000);
+    };
+
+    c.stopPolling = function() {
+        if (c.pollTimer) {
+            $interval.cancel(c.pollTimer);
+            c.pollTimer = null;
+        }
+        c.polling = false;
+    };
+
+    c.getStateClass = function(state) {
+        switch (state) {
+            case 'complete': return 'label-success';
+            case 'error': return 'label-danger';
+            case 'timeout': return 'label-warning';
+            case 'queued': return 'label-info';
+            case 'running': return 'label-primary';
+            default: return 'label-default';
+        }
+    };
+
+    // Cleanup on widget destroy
+    $scope.$on('$destroy', function() {
+        c.stopPolling();
+    });
+};
+]]></client_script>
+        <controller_as>c</controller_as>
+        <css>.cmd-results {
+    margin-top: 16px;
+}
+.cmd-output-panel {
+    margin-top: 12px;
+}
+.cmd-output {
+    background: #1e1e1e;
+    color: #d4d4d4;
+    padding: 16px;
+    border-radius: 4px;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 13px;
+    max-height: 400px;
+    overflow-y: auto;
+    white-space: pre-wrap;
+    word-wrap: break-word;
+    border: 1px solid #333;
+}
+.cmd-error-output {
+    background: #2d1b1b;
+    color: #f48771;
+    border-color: #5a2020;
+}
+@keyframes sp-spin {
+    to { transform: rotate(360deg); }
+}
+.sp-spin {
+    animation: sp-spin 0.8s linear infinite;
+}</css>
+        <data_table>sp_instance</data_table>
+        <demo_data/>
+        <description/>
+        <docs/>
+        <field_list/>
+        <has_preview>false</has_preview>
+        <id>mid_com_0_cmd_console_widget</id>
+        <internal>false</internal>
+        <link><![CDATA[function link(scope, element, attrs, controller) {
+}]]></link>
+        <name>MID Command Console</name>
+        <option_schema/>
+        <public>false</public>
+        <roles/>
+        <script><![CDATA[(function() {
+    data.midServers = [];
+    data.result = null;
+    data.error = '';
+    data.success = false;
+
+    try {
+        // Load available MID Servers
+        var midGr = new GlideRecord('ecc_agent');
+        midGr.addQuery('status', 'Up');
+        midGr.orderBy('name');
+        midGr.setLimit(50);
+        midGr.query();
+        while (midGr.next()) {
+            data.midServers.push({
+                sys_id: midGr.getUniqueValue(),
+                name: midGr.getValue('name') + ''
+            });
+        }
+
+        // Handle form submission
+        if (input && input.action === 'submit') {
+            var gr = new GlideRecord('x_662013_mid_com_0_cmd_execution');
+            gr.initialize();
+            gr.setValue('command', input.command);
+            gr.setValue('mid_server', input.mid_server);
+            var sysId = gr.insert();
+
+            if (sysId) {
+                data.success = true;
+                data.result = {
+                    sys_id: sysId,
+                    number: gr.getValue('number') + '',
+                    state: gr.getValue('state') + '',
+                    output: '',
+                    error_output: ''
+                };
+            } else {
+                data.error = 'Failed to create command execution record.';
+            }
+            return;
+        }
+
+        // Handle poll for results
+        if (input && input.action === 'poll') {
+            var pollGr = new GlideRecord('x_662013_mid_com_0_cmd_execution');
+            if (pollGr.get(input.sys_id)) {
+                data.result = {
+                    sys_id: pollGr.getUniqueValue(),
+                    number: pollGr.getValue('number') + '',
+                    state: pollGr.getValue('state') + '',
+                    output: pollGr.getValue('output') + '',
+                    error_output: pollGr.getValue('error_output') + ''
+                };
+            } else {
+                data.error = 'Record not found.';
+            }
+            return;
+        }
+
+    } catch (e) {
+        gs.error('MID Command Console widget error: ' + e.message);
+        data.error = 'An unexpected error occurred.';
+    }
+})();
+]]></script>
+        <servicenow>false</servicenow>
+        <sys_class_name>sp_widget</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-07-15 06:28:15</sys_created_on>
+        <sys_id>61323bc7bc5f4b14b60384c515c90615</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>MID Command Console</sys_name>
+        <sys_package display_value="MID Command Console" source="x_662013_mid_com_0">2e22d23f2f3907101d5812807fa4e370</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="MID Command Console">2e22d23f2f3907101d5812807fa4e370</sys_scope>
+        <sys_update_name>sp_widget_61323bc7bc5f4b14b60384c515c90615</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-07-15 06:28:15</sys_updated_on>
+        <template><![CDATA[<div class="panel panel-default">
+  <div class="panel-heading">
+    <h3 class="panel-title">
+      <span class="glyphicon glyphicon-console"></span>
+      MID Command Console
+    </h3>
+  </div>
+  <div class="panel-body">
+    <!-- Error Message -->
+    <div class="alert alert-danger" ng-if="c.data.error" role="alert">
+      <span class="glyphicon glyphicon-exclamation-sign"></span>
+      {{c.data.error}}
+    </div>
+
+    <!-- Command Form -->
+    <form class="form-horizontal" ng-submit="c.submit()">
+      <div class="form-group">
+        <label class="col-sm-3 control-label" for="mid_server">MID Server <span class="text-danger">*</span></label>
+        <div class="col-sm-9">
+          <select class="form-control" id="mid_server" ng-model="c.selectedMid" ng-disabled="c.submitting || c.polling">
+            <option value="">-- Select MID Server --</option>
+            <option ng-repeat="mid in c.data.midServers track by mid.sys_id" value="{{mid.sys_id}}">{{mid.name}}</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="col-sm-3 control-label" for="command">Command <span class="text-danger">*</span></label>
+        <div class="col-sm-9">
+          <input type="text" class="form-control" id="command" ng-model="c.selectedCommand" ng-disabled="c.submitting || c.polling" placeholder="Enter command to execute (e.g. hostname, uptime, df -h)" />
+        </div>
+      </div>
+
+      <div class="form-group">
+        <div class="col-sm-offset-3 col-sm-9">
+          <button type="submit" class="btn btn-primary" ng-disabled="c.submitting || c.polling || !c.selectedMid || !c.selectedCommand">
+            <span class="glyphicon glyphicon-play" ng-if="!c.submitting"></span>
+            <span class="glyphicon glyphicon-refresh" ng-if="c.submitting" ng-class="{'sp-spin': c.submitting}"></span>
+            {{c.submitting ? 'Submitting...' : 'Execute Command'}}
+          </button>
+        </div>
+      </div>
+    </form>
+
+    <!-- Results Section -->
+    <div ng-if="c.data.result" class="cmd-results">
+      <hr />
+      <h4>
+        <span class="glyphicon glyphicon-list-alt"></span>
+        Result: {{c.data.result.number}}
+        <span class="label" ng-class="c.getStateClass(c.data.result.state)">{{c.data.result.state}}</span>
+        <span class="glyphicon glyphicon-refresh" ng-if="c.polling" ng-class="{'sp-spin': c.polling}" title="Polling for results..."></span>
+      </h4>
+
+      <!-- Output -->
+      <div ng-if="c.data.result.output" class="cmd-output-panel">
+        <label>Output:</label>
+        <pre class="cmd-output">{{c.data.result.output}}</pre>
+      </div>
+
+      <!-- Error Output -->
+      <div ng-if="c.data.result.error_output" class="cmd-output-panel">
+        <label class="text-danger">Error Output:</label>
+        <pre class="cmd-output cmd-error-output">{{c.data.result.error_output}}</pre>
+      </div>
+
+      <!-- Waiting message -->
+      <div ng-if="c.polling && !c.data.result.output && !c.data.result.error_output" class="text-muted text-center">
+        <span class="glyphicon glyphicon-time"></span>
+        Waiting for command to complete...
+      </div>
+    </div>
+  </div>
+</div>
+]]></template>
+    </sp_widget>
+</record_update>

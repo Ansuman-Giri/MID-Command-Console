@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update>
+    <sys_ui_section caption="Technical Details" section_id="81118ed70fea4a9985cff3921cd4ab16" sys_domain="global" table="x_662013_mid_com_0_cmd_execution" version="3" view="">
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>.begin_split</element>
+            <position>0</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-07-15 06:56:32</sys_created_on>
+            <sys_id>c480ebc7823e4001943002e65e7c9b3e</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Technical Details" display_value="Technical Details" name="x_662013_mid_com_0_cmd_execution" sys_domain="global" view="Default view">81118ed70fea4a9985cff3921cd4ab16</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-07-15 06:56:32</sys_updated_on>
+            <sys_user/>
+            <type>.begin_split</type>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>ecc_output</element>
+            <position>1</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-07-15 06:56:32</sys_created_on>
+            <sys_id>66abff6ef92e44a6a5c787edcacfa6b5</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Technical Details" display_value="Technical Details" name="x_662013_mid_com_0_cmd_execution" sys_domain="global" view="Default view">81118ed70fea4a9985cff3921cd4ab16</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-07-15 06:56:32</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>.split</element>
+            <position>2</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-07-15 06:56:32</sys_created_on>
+            <sys_id>b0b1545570654288acffaff2892b0e21</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Technical Details" display_value="Technical Details" name="x_662013_mid_com_0_cmd_execution" sys_domain="global" view="Default view">81118ed70fea4a9985cff3921cd4ab16</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-07-15 06:56:32</sys_updated_on>
+            <sys_user/>
+            <type>.split</type>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>raw_payload</element>
+            <position>3</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-07-15 06:56:32</sys_created_on>
+            <sys_id>b44f2e4c3bdc4c04a6257043b22b8428</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Technical Details" display_value="Technical Details" name="x_662013_mid_com_0_cmd_execution" sys_domain="global" view="Default view">81118ed70fea4a9985cff3921cd4ab16</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-07-15 06:56:32</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>.end_split</element>
+            <position>4</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-07-15 06:56:32</sys_created_on>
+            <sys_id>cd5cfc8139fa484eb439a7f03ef609a5</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Technical Details" display_value="Technical Details" name="x_662013_mid_com_0_cmd_execution" sys_domain="global" view="Default view">81118ed70fea4a9985cff3921cd4ab16</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-07-15 06:56:32</sys_updated_on>
+            <sys_user/>
+            <type>.end_split</type>
+        </sys_ui_element>
+        <sys_ui_section action="INSERT_OR_UPDATE">
+            <caption>Technical Details</caption>
+            <header>false</header>
+            <name>x_662013_mid_com_0_cmd_execution</name>
+            <roles/>
+            <sys_class_name>sys_ui_section</sys_class_name>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-07-15 06:28:51</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_id>81118ed70fea4a9985cff3921cd4ab16</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_name>x_662013_mid_com_0_cmd_execution</sys_name>
+            <sys_overrides/>
+            <sys_package display_value="MID Command Console" source="x_662013_mid_com_0">2e22d23f2f3907101d5812807fa4e370</sys_package>
+            <sys_policy/>
+            <sys_scope display_value="MID Command Console">2e22d23f2f3907101d5812807fa4e370</sys_scope>
+            <sys_update_name>sys_ui_section_81118ed70fea4a9985cff3921cd4ab16</sys_update_name>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-07-15 06:28:51</sys_updated_on>
+            <sys_user/>
+            <title>false</title>
+            <view display_value="Default view" name="NULL">Default view</view>
+            <view_name/>
+        </sys_ui_section>
+    </sys_ui_section>
+</record_update>

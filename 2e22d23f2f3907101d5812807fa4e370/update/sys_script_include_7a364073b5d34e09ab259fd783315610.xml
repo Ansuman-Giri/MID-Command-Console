@@ -1,0 +1,159 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_script_include">
+    <sys_script_include action="INSERT_OR_UPDATE">
+        <access>package_private</access>
+        <active>true</active>
+        <api_name>x_662013_mid_com_0.CommandResponseSensor</api_name>
+        <caller_access/>
+        <client_callable>false</client_callable>
+        <description>Processes MID Server command responses from ecc_queue input records. Correlates by response_to/source, parses XML payload, and updates Command Execution state.</description>
+        <mobile_callable>false</mobile_callable>
+        <name>CommandResponseSensor</name>
+        <sandbox_callable>false</sandbox_callable>
+        <script><![CDATA[var CommandResponseSensor = Class.create();
+CommandResponseSensor.prototype = {
+    initialize: function() {},
+
+    /**
+     * Process an inbound ecc_queue record that may be a command response.
+     * Exits immediately if the record does not correlate to one of our
+     * Command Execution records.
+     *
+     * @param {GlideRecord} eccRecord - The ecc_queue input record (current)
+     */
+    process: function(eccRecord) {
+        // Find the originating Command Execution record; exit if not ours
+        var cmdExec = this._findCommandExecution(eccRecord);
+        if (!cmdExec) {
+            return; // Not one of ours - bail out
+        }
+
+        // Always store the raw payload first
+        var payload = eccRecord.getValue('payload') || '';
+        cmdExec.setValue('raw_payload', payload);
+
+        // Parse the payload XML for output and error content
+        var parsed = this._parsePayload(payload);
+
+        if (parsed.output || parsed.error) {
+            if (parsed.output) {
+                cmdExec.setValue('output', parsed.output);
+            }
+            if (parsed.error) {
+                cmdExec.setValue('error_output', parsed.error);
+            }
+            cmdExec.setValue('state', 'complete');
+        } else {
+            // Empty or unparseable payload
+            cmdExec.setValue('state', 'error');
+            if (!cmdExec.getValue('error_output')) {
+                cmdExec.setValue('error_output', 'Empty or unparseable response payload');
+            }
+        }
+
+        cmdExec.update();
+    },
+
+    /**
+     * Correlate the ecc_queue input record to a Command Execution record.
+     * Primary: match response_to (sys_id of our OUTPUT ecc record) to ecc_output.
+     * Fallback: match source to the Command Execution sys_id.
+     *
+     * @param {GlideRecord} eccRecord
+     * @returns {GlideRecord|null} The matching Command Execution record, or null
+     */
+    _findCommandExecution: function(eccRecord) {
+        var responseTo = eccRecord.getValue('response_to');
+        var source = eccRecord.getValue('source');
+
+        // Primary: match response_to → our ecc_output field
+        if (responseTo) {
+            var gr = new GlideRecord('x_662013_mid_com_0_cmd_execution');
+            gr.addQuery('ecc_output', responseTo);
+            gr.setLimit(1);
+            gr.query();
+            if (gr.next()) {
+                return gr;
+            }
+        }
+
+        // Fallback: match source → our record's sys_id
+        if (source) {
+            var gr2 = new GlideRecord('x_662013_mid_com_0_cmd_execution');
+            if (gr2.get(source)) {
+                return gr2;
+            }
+        }
+
+        return null;
+    },
+
+    /**
+     * Parse the XML payload looking for output and error content.
+     * Searches multiple element names to handle different MID Server
+     * response formats.
+     *
+     * @param {string} payload - Raw XML payload
+     * @returns {{output: string, error: string}}
+     */
+    _parsePayload: function(payload) {
+        var result = { output: '', error: '' };
+
+        if (!payload || payload.trim() === '') {
+            return result;
+        }
+
+        try {
+            var xmlDoc = new XMLDocument2();
+            xmlDoc.parseXML(payload);
+
+            // Look for stdout/output/result elements
+            result.output = this._getFirstMatch(xmlDoc, ['stdout', 'output', 'result']);
+
+            // Look for stderr/error elements
+            result.error = this._getFirstMatch(xmlDoc, ['stderr', 'error']);
+        } catch (e) {
+            // Unparseable XML - return empty
+            return result;
+        }
+
+        return result;
+    },
+
+    /**
+     * Search the XML document for the first matching element by name.
+     * Returns the text content of the first found element, or empty string.
+     *
+     * @param {XMLDocument2} xmlDoc
+     * @param {string[]} elementNames - Names to try in order
+     * @returns {string}
+     */
+    _getFirstMatch: function(xmlDoc, elementNames) {
+        for (var i = 0; i < elementNames.length; i++) {
+            var node = xmlDoc.getNode('//' + elementNames[i]);
+            if (node) {
+                var text = node.getTextContent();
+                if (text) {
+                    return text;
+                }
+            }
+        }
+        return '';
+    },
+
+    type: 'CommandResponseSensor'
+};
+]]></script>
+        <sys_class_name>sys_script_include</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-07-15 06:17:52</sys_created_on>
+        <sys_id>7a364073b5d34e09ab259fd783315610</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>CommandResponseSensor</sys_name>
+        <sys_package display_value="MID Command Console" source="x_662013_mid_com_0">2e22d23f2f3907101d5812807fa4e370</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="MID Command Console">2e22d23f2f3907101d5812807fa4e370</sys_scope>
+        <sys_update_name>sys_script_include_7a364073b5d34e09ab259fd783315610</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-07-15 06:17:52</sys_updated_on>
+    </sys_script_include>
+</record_update>

@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?><database>
-    <element attributes="enforce_dot_walk_cross_scope_access=true" db_object_id="ca81e6e58df54baa94b8fdda2c2efc79" label="Command Execution" name="x_662013_mid_com_0_cmd_execution" type="collection">
+    <element db_object_id="ca81e6e58df54baa94b8fdda2c2efc79" label="Command Execution" name="x_662013_mid_com_0_cmd_execution" type="collection">
         <element label="Output" max_length="4000" name="output" read_only="true" read_only_option="instance_configured" type="string"/>
         <element choice="3" default="requested" label="State" max_length="40" name="state" type="choice">
             <choice>
